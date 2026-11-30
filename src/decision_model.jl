@@ -117,33 +117,72 @@ function decision_strategy_constraint(model::Model, S::States, d::Node, I_d::Vec
         @constraint(model, sum(get(x_s, s, 0) for s in feasible_paths) ≤ z[s_d_s_Id...] * min(length(feasible_paths), theoretical_ub))
     end
 end
-function decision_strategy_constraint(model::Model, S::States, d::Node, I_d::Vector{Node}, D::Vector{Node}, O::Vector{Node}, C::Vector{Node}, z::Array{VariableRef}, y_s_o::ObservableSegmentCompatibilityVariables)
-    # states of nodes in information structure (s_d | s_I(d))
-    dims = S[[I_d; d]]
+function decision_strategy_constraint(
+    model::Model,
+    S::States,
+    d::Node,
+    I_d::Vector{Node},
+    D::Vector{Node},
+    O::Vector{Node},
+    C::Vector{Node},
+    z::Array{VariableRef},
+    y_s_o::ObservableSegmentCompatibilityVariables{N},
+) where {N}
 
- 
-    
-    indices_d_I_d = [I_d; d]    
+    indices_d_I_d = [I_d; d]
+    dims = S[indices_d_I_d]
+
     positions_at_O = indexin(indices_d_I_d, O)
 
-    # Theoretical upper bound based on number of paths with information structure (s_d | s_I(d)) divided by number of possible decision strategies in other decision nodes
-    other_decisions = filter(j -> all(j != d_set for d_set in [I_d; d]), D)
-    other_chance_nodes = setdiff(C, O) 
-    theoretical_ub = prod(S)/prod(dims)/ (prod(S[other_decisions])*prod(S[other_chance_nodes]))
+    any(isnothing, positions_at_O) &&
+        throw(ArgumentError(
+            "Todos os nós de [I_d; d] devem pertencer a O."
+        ))
 
-    # paths that have a corresponding path compatibility variable
-    existing_observable_segments = keys(y_s_o)
+    positions = Int[i for i in positions_at_O]
 
-    for s_d_s_Id in paths(dims) # iterate through all information states and states of d
-        # paths with (s_d | s_I(d)) information structure
-        feasible_observable_segments = filter(
-            s_o -> Tuple(s_o[i] for i in positions_at_O) == s_d_s_Id,
-            existing_observable_segments
-        ) #Filter observable segments by s_d_s_Id
-        @constraint(model, sum(get(y_s_o, s_o, 0) for s_o in feasible_observable_segments) ≤ z[s_d_s_Id...] * min(length(feasible_observable_segments), theoretical_ub))
+    other_decisions = filter(
+        j -> all(j != d_set for d_set in indices_d_I_d),
+        D,
+    )
+    other_chance_nodes = setdiff(C, O)
+
+    theoretical_ub = prod(S) / prod(dims) /
+        (prod(S[other_decisions]) * prod(S[other_chance_nodes]))
+
+    # Group observable segments in a single pass
+    M = length(positions)
+    groups = Dict{Path{M}, Vector{Path{N}}}()
+
+    for s_o in keys(y_s_o)
+        key = ntuple(i -> s_o[positions[i]], M)
+
+        group = get!(groups, key) do
+            Path{N}[]
+        end
+
+        push!(group, s_o)
     end
-end
 
+    # Build each constraint using its corresponding group
+    empty_group = Path{N}[]
+
+    for s_d_s_Id in paths(dims)
+        feasible_observable_segments =
+            get(groups, s_d_s_Id, empty_group)
+
+        @constraint(
+            model,
+            sum(
+                get(y_s_o, s_o, 0)
+                for s_o in feasible_observable_segments
+            ) ≤ z[s_d_s_Id...] *
+                min(length(feasible_observable_segments), theoretical_ub)
+        )
+    end
+
+    return nothing
+end
 function observable_segment_selection_constraints(
     model::Model,
     diagram::InfluenceDiagram,
