@@ -5,7 +5,7 @@ visit to Aalto University.
 
 This directory documents the implementation and performance evaluation
 of Reformulated Decision Programming (RDP) in DecisionProgramming.jl,
-compared with the New DP implementation.
+compared with the New DP implementation ran by @toubinaattori/Decision-Programming-new-formulation
 
 ## Scope
 
