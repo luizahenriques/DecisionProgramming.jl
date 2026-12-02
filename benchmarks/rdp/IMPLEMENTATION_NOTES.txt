@@ -1,10 +1,17 @@
- 0daefc7091e2
-O commit extraiu o cálculo das utilidades acumuladas para a função accumulate_utilities!, 
-permitindo ao Julia especializar o loop nos tipos concretos dos argumentos. Também substituiu a 
-construção da tupla por ntuple(..., Val(N)), tornando seu tamanho conhecido pelo compilador, e adicionou 
-uma verificação de compatibilidade com O_indices. Essas mudanças visam reduzir a instabilidade de tipos e 
-melhorar o desempenho, preservando o cálculo matemático original.
- 
+IMPLEMENTATION NOTES
+
+Commit 0daefc7091e2
+
+This commit extracted accumulated-utility calculation into accumulate_utilities!,
+allowing Julia to specialize the loop for the concrete argument types. It also
+replaced tuple construction with ntuple(..., Val(N)), making the tuple length
+known to the compiler, and added a dimension check for O_indices. These changes
+aim to reduce type instability and improve performance while preserving the
+original mathematical calculation.
+
+The historical Julia diff below is preserved as recorded, including its original
+error-message string.
+
  function expected_value(model::Model,
      diagram::InfluenceDiagram,
      y_s_o::ObservableSegmentCompatibilityVariables)
@@ -53,15 +60,16 @@ melhorar o desempenho, preservando o cálculo matemático original.
 +    return nothing
 +end
 +
-b7fb6a1a5229
+Commit b7fb6a1a5229
+
+Previous calculation:
 
 E_U_s_o[s_o] = sum(
     diagram.P(s) * diagram.U(s, diagram.translation)
     for s in E_s_o[s_o]
 )
 
-substituiu por
+Replaced with:
 
 E_U_s_o = Dict(s_o => 0.0 for s_o in keys(y_s_o))
 E_U_s_o[s_o] += diagram.P(s) * diagram.U(s, diagram.translation)
-

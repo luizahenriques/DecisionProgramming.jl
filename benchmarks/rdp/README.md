@@ -1,4 +1,4 @@
-﻿# RDP vs New DP — Reproducible Benchmarks
+# RDP vs New DP — Reproducible Benchmarks
 
 Benchmark experiments organized by Luiza Henriques during her research
 visit to Aalto University.
@@ -27,7 +27,8 @@ as configured in `experiment.toml`. Historical runs retain their own settings.
 - `comparisons/`: generated summaries and plots.
 - `experiment.toml`: selected commits and experiment settings.
 - `Project.toml` and `Manifest.toml`: Julia environment.
-- `Passo_a_passo_Benchmark_RDP.md`: detailed instructions in Portuguese.
+- [BENCHMARK_GUIDE.md](BENCHMARK_GUIDE.md): detailed setup and execution instructions in English.
+- [IMPLEMENTATION_NOTES.txt](IMPLEMENTATION_NOTES.txt): notes on the implementation changes.
 
 ## Requirements
 
