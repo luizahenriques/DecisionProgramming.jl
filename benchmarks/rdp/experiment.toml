@@ -1,0 +1,14 @@
+[rdp]
+commit = "cbade2dfbdd79c08093c592ede9551a42632a7ee"
+repository = "https://github.com/luizahenriques/DecisionProgramming.jl"
+
+[newdp]
+commit = "ac41d5199e335f27f7c62fc90d440c82003b4f8c"
+repository = "https://github.com/toubinaattori/Decision-Programming-new-formulation"
+
+[benchmark]
+instances_file = "data/instances.toml"
+ev_atol = 1.0e-6
+repetitions = 3
+ev_rtol = 1.0e-6
+warmup = true

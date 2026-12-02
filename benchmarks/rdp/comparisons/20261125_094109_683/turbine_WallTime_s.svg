@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="605" viewBox="0 0 850 605">
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial, sans-serif" fill="#172033">
+<text x="100" y="32" font-size="23" font-weight="bold">Turbine — 3 estados</text>
+<text x="100" y="56" font-size="13">Media das mesmas 10 instancias | WallTime_s | menor e melhor</text>
+<line x1="100" x2="795" y1="405.0" y2="405.0" stroke="#e1e6ee"/>
+<text x="88" y="409.0" text-anchor="end" font-size="12">0</text>
+<line x1="100" x2="795" y1="343.0" y2="343.0" stroke="#e1e6ee"/>
+<text x="88" y="347.0" text-anchor="end" font-size="12">5.473</text>
+<line x1="100" x2="795" y1="281.0" y2="281.0" stroke="#e1e6ee"/>
+<text x="88" y="285.0" text-anchor="end" font-size="12">10.95</text>
+<line x1="100" x2="795" y1="219.0" y2="219.0" stroke="#e1e6ee"/>
+<text x="88" y="223.0" text-anchor="end" font-size="12">16.42</text>
+<line x1="100" x2="795" y1="157.00000000000003" y2="157.00000000000003" stroke="#e1e6ee"/>
+<text x="88" y="161.00000000000003" text-anchor="end" font-size="12">21.89</text>
+<line x1="100" x2="795" y1="95.0" y2="95.0" stroke="#e1e6ee"/>
+<text x="88" y="99.0" text-anchor="end" font-size="12">27.37</text>
+<text x="22" y="250" transform="rotate(-90 22 250)" text-anchor="middle" font-size="14">Tempo medio (s)</text>
+<polyline points="100.0,150.9016393442623 795.0,396.868812837053" fill="none" stroke="#1766c5" stroke-width="3"/>
+<circle cx="100.0" cy="150.9016393442623" r="5" fill="#1766c5"><title>RDP: 22.43086101 s; commit 5f5ab64edcabfb31e243b1b5aa87289e5e7c9ffc; rodada 20261124_073658_316</title></circle>
+<text x="100.0" y="136.9016393442623" text-anchor="middle" fill="#1766c5" font-size="12">22.43</text>
+<circle cx="795.0" cy="396.868812837053" r="5" fill="#1766c5"><title>RDP: 0.71779105 s; commit b7fb6a1a5229c00cf06b99b9dd72cd9636fc6e91; rodada 20261124_091106_588</title></circle>
+<text x="795.0" y="382.868812837053" text-anchor="middle" fill="#1766c5" font-size="12">0.7178</text>
+<polyline points="100.0,400.9357286874815 795.0,401.00248364382816" fill="none" stroke="#ce6928" stroke-width="3"/>
+<circle cx="100.0" cy="400.9357286874815" r="5" fill="#ce6928"><title>NewDP: 0.35877879999999995 s; commit 5f5ab64edcabfb31e243b1b5aa87289e5e7c9ffc; rodada 20261124_073658_316</title></circle>
+<text x="100.0" y="421.9357286874815" text-anchor="middle" fill="#ce6928" font-size="12">0.3588</text>
+<circle cx="795.0" cy="401.00248364382816" r="5" fill="#ce6928"><title>NewDP: 0.35288591999999996 s; commit b7fb6a1a5229c00cf06b99b9dd72cd9636fc6e91; rodada 20261124_091106_588</title></circle>
+<text x="795.0" y="422.00248364382816" text-anchor="middle" fill="#ce6928" font-size="12">0.3529</text>
+<text x="100.0" y="432" text-anchor="middle" font-size="13">V1</text>
+<text x="100.0" y="452" text-anchor="middle" font-size="11">5f5ab64edcab</text>
+<text x="100.0" y="476" text-anchor="middle" fill="#217346" font-size="12">EV RDP = New DP</text>
+<text x="100.0" y="494" text-anchor="middle" fill="#217346" font-size="12" font-weight="bold">10/10 instancias<title>Equivalencia numerica: atol=1.0e-6, rtol=1.0e-6; todas as repeticoes da instancia devem coincidir.</title></text>
+<text x="795.0" y="432" text-anchor="middle" font-size="13">V2</text>
+<text x="795.0" y="452" text-anchor="middle" font-size="11">b7fb6a1a5229</text>
+<text x="795.0" y="476" text-anchor="middle" fill="#217346" font-size="12">EV RDP = New DP</text>
+<text x="795.0" y="494" text-anchor="middle" fill="#217346" font-size="12" font-weight="bold">10/10 instancias<title>Equivalencia numerica: atol=1.0e-6, rtol=1.0e-6; todas as repeticoes da instancia devem coincidir.</title></text>
+<text x="100" y="530" font-size="13" fill="#1766c5">● RDP</text><text x="200" y="530" font-size="13" fill="#ce6928">● New DP (medido em cada rodada)</text>
+<text x="100" y="558" font-size="11">EVs equivalentes dentro das tolerancias de cada experimento; contagem por instancia.</text>
+<text x="100" y="582" font-size="11">Uma rodada validada por commit; medias descritivas, sem inferencia estatistica.</text></g></svg>

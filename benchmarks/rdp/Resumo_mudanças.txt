@@ -1,0 +1,67 @@
+ 0daefc7091e2
+O commit extraiu o cálculo das utilidades acumuladas para a função accumulate_utilities!, 
+permitindo ao Julia especializar o loop nos tipos concretos dos argumentos. Também substituiu a 
+construção da tupla por ntuple(..., Val(N)), tornando seu tamanho conhecido pelo compilador, e adicionou 
+uma verificação de compatibilidade com O_indices. Essas mudanças visam reduzir a instabilidade de tipos e 
+melhorar o desempenho, preservando o cálculo matemático original.
+ 
+ function expected_value(model::Model,
+     diagram::InfluenceDiagram,
+     y_s_o::ObservableSegmentCompatibilityVariables)
+@@ -698,14 +721,14 @@ function expected_value(model::Model,
+         for s_o in keys(y_s_o)
+     )
+ 
+-    for s in paths(get_values(diagram.S))
+-        s_o = Tuple(s[i] for i in O_indices)
+-
+-        if haskey(E_U_s_o, s_o)
+-            E_U_s_o[s_o] +=
+-                diagram.P(s) * diagram.U(s, diagram.translation)
+-        end
+-    end
++    accumulate_utilities!(
++        E_U_s_o,
++        paths(get_values(diagram.S)),
++        O_indices,
++        diagram.P,
++        diagram.U,
++        diagram.translation
++    )
+ 
+
++function accumulate_utilities!(
++    E_U_s_o::Dict{NTuple{N, State}, T},
++    complete_paths,
++    O_indices,
++    P,
++    U,
++    translation
++) where {N, T}
++
++    length(O_indices) == N ||
++        throw(DimensionMismatch("O_indices deve conter $N posições."))
++
++    for s in complete_paths
++        s_o = ntuple(i -> s[O_indices[i]], Val(N))
++
++        if haskey(E_U_s_o, s_o)
++            E_U_s_o[s_o] += P(s) * U(s, translation)
++        end
++    end
++
++    return nothing
++end
++
+b7fb6a1a5229
+
+E_U_s_o[s_o] = sum(
+    diagram.P(s) * diagram.U(s, diagram.translation)
+    for s in E_s_o[s_o]
+)
+
+substituiu por
+
+E_U_s_o = Dict(s_o => 0.0 for s_o in keys(y_s_o))
+E_U_s_o[s_o] += diagram.P(s) * diagram.U(s, diagram.translation)
+

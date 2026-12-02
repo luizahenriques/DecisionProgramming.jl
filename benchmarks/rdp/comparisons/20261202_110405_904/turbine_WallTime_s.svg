@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="605" viewBox="0 0 980 605">
+<rect width="100%" height="100%" fill="white"/><g font-family="Arial, sans-serif" fill="#172033">
+<text x="100" y="32" font-size="23" font-weight="bold">Turbine — 3 estados</text>
+<text x="100" y="56" font-size="13">Media das mesmas 10 instancias | WallTime_s | menor e melhor</text>
+<line x1="100" x2="925" y1="405.0" y2="405.0" stroke="#e1e6ee"/>
+<text x="88" y="409.0" text-anchor="end" font-size="12">0</text>
+<line x1="100" x2="925" y1="343.0" y2="343.0" stroke="#e1e6ee"/>
+<text x="88" y="347.0" text-anchor="end" font-size="12">5.473</text>
+<line x1="100" x2="925" y1="281.0" y2="281.0" stroke="#e1e6ee"/>
+<text x="88" y="285.0" text-anchor="end" font-size="12">10.95</text>
+<line x1="100" x2="925" y1="219.0" y2="219.0" stroke="#e1e6ee"/>
+<text x="88" y="223.0" text-anchor="end" font-size="12">16.42</text>
+<line x1="100" x2="925" y1="157.00000000000003" y2="157.00000000000003" stroke="#e1e6ee"/>
+<text x="88" y="161.00000000000003" text-anchor="end" font-size="12">21.89</text>
+<line x1="100" x2="925" y1="95.0" y2="95.0" stroke="#e1e6ee"/>
+<text x="88" y="99.0" text-anchor="end" font-size="12">27.37</text>
+<text x="22" y="250" transform="rotate(-90 22 250)" text-anchor="middle" font-size="14">Tempo medio (s)</text>
+<polyline points="100.0,150.9016393442623 375.0,395.8351744173579 650.0,397.1315747808195 925.0,394.47314465457146" fill="none" stroke="#1766c5" stroke-width="3"/>
+<circle cx="100.0" cy="150.9016393442623" r="5" fill="#1766c5"><title>RDP: 22.43086101 s; commit 5f5ab64edcabfb31e243b1b5aa87289e5e7c9ffc; rodada 20261124_073658_316</title></circle>
+<text x="100.0" y="136.9016393442623" text-anchor="middle" fill="#1766c5" font-size="12">22.43</text>
+<circle cx="375.0" cy="395.8351744173579" r="5" fill="#1766c5"><title>RDP: 0.8090368166666668 s; commit b7fb6a1a5229c00cf06b99b9dd72cd9636fc6e91; rodada 20261125_111203_832</title></circle>
+<text x="375.0" y="381.8351744173579" text-anchor="middle" fill="#1766c5" font-size="12">0.809</text>
+<circle cx="650.0" cy="397.1315747808195" r="5" fill="#1766c5"><title>RDP: 0.6945954000000001 s; commit 0daefc7091e22b2a9f9e87bea7f90b4baa4af5d4; rodada 20261125_111410_946</title></circle>
+<text x="650.0" y="383.1315747808195" text-anchor="middle" fill="#1766c5" font-size="12">0.6946</text>
+<circle cx="925.0" cy="394.47314465457146" r="5" fill="#1766c5"><title>RDP: 0.9292717533333335 s; commit cbade2dfbdd79c08093c592ede9551a42632a7ee; rodada 20261130_051401_386</title></circle>
+<text x="925.0" y="380.47314465457146" text-anchor="middle" fill="#1766c5" font-size="12">0.9293</text>
+<polyline points="100.0,400.9357286874815 375.0,400.7922126529161 650.0,400.6533457337437 925.0,399.5259824512069" fill="none" stroke="#ce6928" stroke-width="3"/>
+<circle cx="100.0" cy="400.9357286874815" r="5" fill="#ce6928"><title>NewDP: 0.35877879999999995 s; commit 5f5ab64edcabfb31e243b1b5aa87289e5e7c9ffc; rodada 20261124_073658_316</title></circle>
+<text x="100.0" y="421.9357286874815" text-anchor="middle" fill="#ce6928" font-size="12">0.3588</text>
+<circle cx="375.0" cy="400.7922126529161" r="5" fill="#ce6928"><title>NewDP: 0.3714478633333333 s; commit b7fb6a1a5229c00cf06b99b9dd72cd9636fc6e91; rodada 20261125_111203_832</title></circle>
+<text x="375.0" y="421.7922126529161" text-anchor="middle" fill="#ce6928" font-size="12">0.3714</text>
+<circle cx="650.0" cy="400.6533457337437" r="5" fill="#ce6928"><title>NewDP: 0.38370652 s; commit 0daefc7091e22b2a9f9e87bea7f90b4baa4af5d4; rodada 20261125_111410_946</title></circle>
+<text x="650.0" y="421.6533457337437" text-anchor="middle" fill="#ce6928" font-size="12">0.3837</text>
+<circle cx="925.0" cy="399.5259824512069" r="5" fill="#ce6928"><title>NewDP: 0.48322597 s; commit cbade2dfbdd79c08093c592ede9551a42632a7ee; rodada 20261130_051401_386</title></circle>
+<text x="925.0" y="420.5259824512069" text-anchor="middle" fill="#ce6928" font-size="12">0.4832</text>
+<text x="100.0" y="432" text-anchor="middle" font-size="13">V1</text>
+<text x="100.0" y="452" text-anchor="middle" font-size="11">5f5ab64edcab</text>
+<text x="100.0" y="476" text-anchor="middle" fill="#217346" font-size="12">EV RDP = New DP</text>
+<text x="100.0" y="494" text-anchor="middle" fill="#217346" font-size="12" font-weight="bold">10/10 instancias<title>Equivalencia numerica: atol=1.0e-6, rtol=1.0e-6; todas as repeticoes da instancia devem coincidir.</title></text>
+<text x="375.0" y="432" text-anchor="middle" font-size="13">V2</text>
+<text x="375.0" y="452" text-anchor="middle" font-size="11">b7fb6a1a5229</text>
+<text x="375.0" y="476" text-anchor="middle" fill="#217346" font-size="12">EV RDP = New DP</text>
+<text x="375.0" y="494" text-anchor="middle" fill="#217346" font-size="12" font-weight="bold">10/10 instancias<title>Equivalencia numerica: atol=1.0e-6, rtol=1.0e-6; todas as repeticoes da instancia devem coincidir.</title></text>
+<text x="650.0" y="432" text-anchor="middle" font-size="13">V3</text>
+<text x="650.0" y="452" text-anchor="middle" font-size="11">0daefc7091e2</text>
+<text x="650.0" y="476" text-anchor="middle" fill="#217346" font-size="12">EV RDP = New DP</text>
+<text x="650.0" y="494" text-anchor="middle" fill="#217346" font-size="12" font-weight="bold">10/10 instancias<title>Equivalencia numerica: atol=1.0e-6, rtol=1.0e-6; todas as repeticoes da instancia devem coincidir.</title></text>
+<text x="925.0" y="432" text-anchor="middle" font-size="13">V4</text>
+<text x="925.0" y="452" text-anchor="middle" font-size="11">cbade2dfbdd7</text>
+<text x="925.0" y="476" text-anchor="middle" fill="#217346" font-size="12">EV RDP = New DP</text>
+<text x="925.0" y="494" text-anchor="middle" fill="#217346" font-size="12" font-weight="bold">10/10 instancias<title>Equivalencia numerica: atol=1.0e-6, rtol=1.0e-6; todas as repeticoes da instancia devem coincidir.</title></text>
+<text x="100" y="530" font-size="13" fill="#1766c5">● RDP</text><text x="200" y="530" font-size="13" fill="#ce6928">● New DP (medido em cada rodada)</text>
+<text x="100" y="558" font-size="11">EVs equivalentes dentro das tolerancias de cada experimento; contagem por instancia.</text>
+<text x="100" y="582" font-size="11">Uma rodada validada por commit; medias descritivas, sem inferencia estatistica.</text></g></svg>
