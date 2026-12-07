@@ -14,6 +14,7 @@ makedocs(
             "decision-programming/influence-diagram.md",
             "decision-programming/RJT-model.md",
             "decision-programming/path-based-model.md",
+            "decision-programming/observable-segment-based-model.md",
             "decision-programming/cvar.md",
             "decision-programming/analyzing-decision-strategies.md",
             "decision-programming/computational-complexity.md",
