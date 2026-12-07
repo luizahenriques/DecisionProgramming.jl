@@ -126,10 +126,6 @@ $$
 ## References
 [^1]: Salo, A., Andelmin, J., & Oliveira, F. (2022). Decision programming for mixed-integer multi-stage optimization under uncertainty. European Journal of Operational Research, 299(2), 550-565.
 
-[^2]: Hölsä, O. (2020). Decision Programming Framework for Evaluating Testing Costs of Disease-Prone Pigs. Retrieved from [http://urn.fi/URN:NBN:fi:aalto-202009295618](http://urn.fi/URN:NBN:fi:aalto-202009295618)
-
-[^3]: Hankimaa, H., Herrala, O., Oliveira, F., Tollander de Balsch, J. (2023). DecisionProgramming.jl -- A framework for modelling decision problems using mathematical programming. Retrieved from [https://arxiv.org/abs/2307.13299](https://arxiv.org/abs/2307.13299)
-
 [^4]: Terho, T., Oliveira, F., Salo, A., & Munari, P. (2026). An efficient mixed-integer linear programming formulation for solving influence diagrams. Retrieved from [https://arxiv.org/abs/2601.08460](https://arxiv.org/abs/2601.08460)
 
 [^5]: Technical note on the upper bound Γ of the observable-segment-based model: [Gamma\_RDP.pdf](Gamma_RDP.pdf).
