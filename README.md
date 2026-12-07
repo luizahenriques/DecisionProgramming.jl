@@ -24,6 +24,16 @@ The Decision Programming framework is described in this publication. If you foun
 }
 ```
 
+If you use the Reformulated Decision Programming (RDP) model, we kindly ask you to cite the following publication ([pdf](https://arxiv.org/abs/2601.08460)):
+```
+@article{Terho_et_al-2026,
+    title = {An efficient mixed-integer linear programming formulation for solving influence diagrams},
+    author = {Terho, T. and Oliveira, F. and Salo, A. and Munari, P.},
+    year = {2026},
+    url = {https://arxiv.org/abs/2601.08460}
+}
+```
+
 If you use the rooted junction tree models, we kindly ask you to cite the following publication ([pdf](https://www.sciencedirect.com/science/article/pii/S0377221721010201/pdf)):
 ```
 @article{Parmentier_et_al-2020,
